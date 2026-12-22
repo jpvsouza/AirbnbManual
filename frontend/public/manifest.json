@@ -1,0 +1,20 @@
+{
+  "name": "StayGuide · Guia Digital do Hóspede",
+  "short_name": "StayGuide",
+  "description": "Guia digital interativo com Wi-Fi, check-in, regras da casa e recomendações locais — disponível até offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "categories": ["travel", "hospitality", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
