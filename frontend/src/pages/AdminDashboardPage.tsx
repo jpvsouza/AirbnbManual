@@ -26,6 +26,7 @@ import { PlanDefinition, PropertyRecord, TenantSummary } from '../types';
 import { PropertyEditorModal } from '../components/PropertyEditorModal';
 import { QrCodeBox } from '../components/QrCodeBox';
 import { ImageUploadField } from '../components/ImageUploadField';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 type AdminTab = 'properties' | 'branding' | 'billing';
 
@@ -161,9 +162,9 @@ export function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 transition-colors dark:bg-slate-950">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2">
@@ -171,12 +172,12 @@ export function AdminDashboardPage() {
                 <Home className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold leading-none text-slate-900">
+                <p className="text-sm font-bold leading-none text-slate-900 dark:text-white">
                   {tenantData?.name || 'StayGuide Admin'}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                   Painel do Anfitrião · Plano{' '}
-                  <span className="font-semibold uppercase text-teal-700">
+                  <span className="font-semibold uppercase text-teal-700 dark:text-teal-400">
                     {tenantData?.plan || 'starter'}
                   </span>
                 </p>
@@ -185,20 +186,21 @@ export function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle compact />
             {user?.role === 'superadmin' && (
               <Link
                 to="/superadmin"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
-                <Shield className="h-3.5 w-3.5 text-teal-700" />
+                <Shield className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
                 Superadmin
               </Link>
             )}
-            <span className="hidden text-xs text-slate-500 sm:inline">{user?.email}</span>
+            <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">{user?.email}</span>
             <button
               type="button"
               onClick={() => logout()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sair
@@ -209,57 +211,57 @@ export function AdminDashboardPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {toast && (
-          <div className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
+          <div className="mb-6 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
             {toast}
           </div>
         )}
 
         {/* KPI Cards */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-3xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between text-slate-500">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
               <span className="text-xs font-semibold">Imóveis cadastrados</span>
-              <Building2 className="h-4 w-4 text-teal-700" />
+              <Building2 className="h-4 w-4 text-teal-700 dark:text-teal-400" />
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-slate-900">
+            <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
               {tenantData?.stats?.totalProperties ?? properties.length}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between text-slate-500">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
               <span className="text-xs font-semibold">Guias publicados</span>
-              <ExternalLink className="h-4 w-4 text-emerald-600" />
+              <ExternalLink className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-slate-900">
+            <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
               {tenantData?.stats?.publishedProperties ??
                 properties.filter((p) => p.isPublished).length}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between text-slate-500">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
               <span className="text-xs font-semibold">Acessos de hóspedes</span>
-              <Eye className="h-4 w-4 text-sky-600" />
+              <Eye className="h-4 w-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-slate-900">
+            <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
               {tenantData?.stats?.totalGuideViews ?? 0}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center justify-between text-slate-500">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
               <span className="text-xs font-semibold">Mídia no Cloudflare R2</span>
-              <HardDrive className="h-4 w-4 text-amber-600" />
+              <HardDrive className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-slate-900">
+            <p className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
               {formatBytes(tenantData?.storageBytesUsed ?? 0)}
             </p>
           </div>
         </section>
 
         {/* Tabs */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div className="flex gap-2">
             {[
               { id: 'properties' as AdminTab, label: 'Meus Imóveis', icon: Home },
@@ -274,8 +276,8 @@ export function AdminDashboardPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                     activeTab === tab.id
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100'
+                      ? 'bg-slate-900 text-white dark:bg-teal-700'
+                      : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -302,19 +304,19 @@ export function AdminDashboardPage() {
 
         {/* TAB CONTENT */}
         {loading ? (
-          <div className="flex items-center justify-center py-20 text-slate-500">
-            <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
+          <div className="flex items-center justify-center py-20 text-slate-500 dark:text-slate-400">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700 dark:text-teal-400" />
             Carregando dados...
           </div>
         ) : activeTab === 'properties' ? (
           <section className="mt-6">
             {properties.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
-                <Home className="mx-auto h-10 w-10 text-slate-300" />
-                <h3 className="mt-3 text-lg font-bold text-slate-900">
+              <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
+                <Home className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+                <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
                   Nenhum imóvel cadastrado ainda
                 </h3>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   Crie seu primeiro guia digital para gerar o link público e o QR Code do hóspede.
                 </p>
                 <button
@@ -333,9 +335,9 @@ export function AdminDashboardPage() {
                 {properties.map((prop) => (
                   <article
                     key={prop._id}
-                    className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs"
+                    className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <div className="relative h-40 bg-slate-200">
+                    <div className="relative h-40 bg-slate-200 dark:bg-slate-800">
                       {prop.coverImageUrl ? (
                         <img
                           src={prop.coverImageUrl}
@@ -361,25 +363,25 @@ export function AdminDashboardPage() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-base font-bold text-slate-900">{prop.title}</h3>
-                      <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white">{prop.title}</h3>
+                      <p className="mt-1 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
                         {prop.address?.formatted}
                       </p>
 
-                      <div className="mt-3 flex items-center gap-3 text-xs text-slate-500">
+                      <div className="mt-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                         <span>/g/{prop.slug}</span>
                         <span>·</span>
                         <span>{prop.viewCount ?? 0} acessos</span>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                         <button
                           type="button"
                           onClick={() => {
                             setEditingProperty(prop);
                             setEditorOpen(true);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-teal-700 dark:hover:bg-teal-600"
                         >
                           <Pencil className="h-3.5 w-3.5" /> Editar
                         </button>
@@ -387,7 +389,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setQrProperty(prop)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                           <QrCode className="h-3.5 w-3.5" /> QR Code
                         </button>
@@ -395,11 +397,11 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleCopyLink(prop.slug)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                         >
                           {copiedSlug === prop.slug ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-emerald-600" /> Copiado
+                              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Copiado
                             </>
                           ) : (
                             <>
@@ -411,7 +413,7 @@ export function AdminDashboardPage() {
                         <Link
                           to={`/g/${prop.slug}`}
                           target="_blank"
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-50 dark:border-slate-700 dark:text-teal-400 dark:hover:bg-teal-950/50"
                         >
                           <ExternalLink className="h-3.5 w-3.5" /> Ver
                         </Link>
@@ -419,7 +421,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteProperty(prop)}
-                          className="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
                           title="Excluir imóvel"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -434,18 +436,18 @@ export function AdminDashboardPage() {
         ) : activeTab === 'branding' ? (
           <form
             onSubmit={handleSaveBranding}
-            className="mt-6 max-w-2xl space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs"
+            className="mt-6 max-w-2xl space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="text-lg font-bold text-slate-900">Identidade visual dos seus guias</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Identidade visual dos seus guias</h2>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">
+              <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Nome público da marca / anfitrião
               </label>
               <input
                 type="text"
                 value={brandName}
                 onChange={(e) => setBrandName(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -459,7 +461,7 @@ export function AdminDashboardPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Cor primária
                 </label>
                 <div className="flex items-center gap-2">
@@ -467,18 +469,18 @@ export function AdminDashboardPage() {
                     type="color"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300"
+                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 dark:border-slate-700"
                   />
                   <input
                     type="text"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Cor de destaque
                 </label>
                 <div className="flex items-center gap-2">
@@ -486,20 +488,20 @@ export function AdminDashboardPage() {
                     type="color"
                     value={accentColor}
                     onChange={(e) => setAccentColor(e.target.value)}
-                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300"
+                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 dark:border-slate-700"
                   />
                   <input
                     type="text"
                     value={accentColor}
                     onChange={(e) => setAccentColor(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">
+              <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 WhatsApp padrão (fallback para imóveis)
               </label>
               <input
@@ -507,12 +509,12 @@ export function AdminDashboardPage() {
                 value={defaultWhatsapp}
                 onChange={(e) => setDefaultWhatsapp(e.target.value)}
                 placeholder="+5548999887766"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">
+              <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Texto de rodapé do guia
               </label>
               <input
@@ -520,7 +522,7 @@ export function AdminDashboardPage() {
                 value={footerText}
                 onChange={(e) => setFooterText(e.target.value)}
                 placeholder="Atendimento diário das 08h às 22h"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -542,27 +544,27 @@ export function AdminDashboardPage() {
                   key={plan.id}
                   className={`flex flex-col rounded-3xl border p-5 ${
                     isCurrent
-                      ? 'border-teal-600 bg-teal-50/50 ring-2 ring-teal-600/20'
-                      : 'border-slate-200 bg-white'
+                      ? 'border-teal-600 bg-teal-50/50 ring-2 ring-teal-600/20 dark:bg-teal-950/30'
+                      : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="font-bold text-slate-900">{plan.name}</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white">{plan.name}</h3>
                     {isCurrent && (
                       <span className="rounded-full bg-teal-700 px-2.5 py-0.5 text-[10px] font-bold text-white">
                         Atual
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold text-slate-900">
+                  <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
                     {plan.priceMonthlyBrl === 0
                       ? 'Grátis'
                       : `${formatCurrencyBrl(plan.priceMonthlyBrl)}/mês`}
                   </p>
-                  <ul className="mt-4 flex-1 space-y-2 text-xs text-slate-600">
+                  <ul className="mt-4 flex-1 space-y-2 text-xs text-slate-600 dark:text-slate-300">
                     {plan.features.map((f) => (
                       <li key={f} className="flex items-start gap-1.5">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
                         {f}
                       </li>
                     ))}
@@ -571,7 +573,7 @@ export function AdminDashboardPage() {
                     type="button"
                     disabled={isCurrent}
                     onClick={() => handleUpgradePlan(plan.id)}
-                    className="mt-5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:bg-slate-300"
+                    className="mt-5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:bg-slate-300 dark:bg-teal-700 dark:hover:bg-teal-600 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
                   >
                     {isCurrent ? 'Plano ativo' : 'Selecionar via Stripe'}
                   </button>
@@ -599,18 +601,18 @@ export function AdminDashboardPage() {
       {/* QR Code Download Modal */}
       {qrProperty && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl dark:border dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">QR Code do Guia</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">QR Code do Guia</h3>
               <button
                 type="button"
                 onClick={() => setQrProperty(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-1 text-xs text-slate-500">{qrProperty.title}</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{qrProperty.title}</p>
 
             <div className="mt-5 flex justify-center">
               <QrCodeBox
@@ -621,7 +623,7 @@ export function AdminDashboardPage() {
               />
             </div>
 
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
               Imprima e coloque em um porta-retrato na sala ou entrada do imóvel para acesso imediato
               do hóspede.
             </p>

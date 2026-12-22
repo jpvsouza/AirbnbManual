@@ -14,8 +14,17 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>StayGuide · Guia Digital de Hospitalidade</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('stayguide_theme');
+          var isDark = t === 'dark' || ((!t || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-teal-200 selection:text-teal-950">
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-200 selection:bg-teal-200 selection:text-teal-950 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-teal-800 dark:selection:text-teal-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
