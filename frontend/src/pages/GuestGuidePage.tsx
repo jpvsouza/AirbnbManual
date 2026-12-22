@@ -35,6 +35,7 @@ import {
 } from '../lib/formatters';
 import { LocalRecommendation, PublicGuestGuide } from '../types';
 import { QrCodeBox } from '../components/QrCodeBox';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -86,7 +87,7 @@ function AccordionBlock({
   children,
 }: AccordionBlockProps) {
   return (
-    <section className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs transition">
+    <section className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs transition dark:border-slate-800 dark:bg-slate-900">
       <button
         type="button"
         onClick={onToggle}
@@ -101,8 +102,8 @@ function AccordionBlock({
             {icon}
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900">{title}</h2>
-            <p className="text-xs text-slate-500">{subtitle}</p>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">{title}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
           </div>
         </div>
         <ChevronDown
@@ -113,7 +114,7 @@ function AccordionBlock({
       </button>
 
       {open && (
-        <div className="border-t border-slate-100 px-5 pb-5 pt-4">{children}</div>
+        <div className="border-t border-slate-100 px-5 pb-5 pt-4 dark:border-slate-800">{children}</div>
       )}
     </section>
   );
@@ -258,20 +259,20 @@ export function GuestGuidePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-teal-700" />
-        <p className="mt-3 text-sm font-medium text-slate-600">Carregando guia do hóspede...</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+        <Loader2 className="h-8 w-8 animate-spin text-teal-700 dark:text-teal-400" />
+        <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">Carregando guia do hóspede...</p>
       </div>
     );
   }
 
   if (error || !guide) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 text-center">
-        <div className="max-w-sm rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 text-center dark:bg-slate-950">
+        <div className="max-w-sm rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <Home className="mx-auto h-10 w-10 text-slate-400" />
-          <h1 className="mt-4 text-xl font-bold text-slate-900">Guia não encontrado</h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Guia não encontrado</h1>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             {error || 'Verifique se o link está correto ou fale com seu anfitrião.'}
           </p>
           <Link
@@ -295,7 +296,7 @@ export function GuestGuidePage() {
     : '';
 
   return (
-    <div className="min-h-screen bg-slate-100 pb-28">
+    <div className="min-h-screen bg-slate-100 pb-28 transition-colors dark:bg-slate-950">
       <div className="mx-auto max-w-xl">
         {/* Status Banners */}
         {isOffline && (
@@ -323,9 +324,9 @@ export function GuestGuidePage() {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/20" />
 
-          {/* Top bar branding + PWA install */}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-            <div className="flex items-center gap-2.5 rounded-full bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-xs">
+          {/* Top bar branding + Theme toggle + PWA install */}
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
+            <div className="flex items-center gap-2.5 rounded-full bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-xs dark:bg-slate-900/90">
               {branding.logoUrl ? (
                 <img
                   src={branding.logoUrl}
@@ -340,19 +341,22 @@ export function GuestGuidePage() {
                   {branding.hostName.charAt(0).toUpperCase()}
                 </span>
               )}
-              <span className="text-xs font-bold text-slate-900">{branding.hostName}</span>
+              <span className="text-xs font-bold text-slate-900 dark:text-white">{branding.hostName}</span>
             </div>
 
-            {installPrompt && (
-              <button
-                type="button"
-                onClick={handleInstallPwa}
-                className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-xs hover:bg-slate-900"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Instalar guia
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              <ThemeToggle compact className="rounded-full shadow-sm" />
+              {installPrompt && (
+                <button
+                  type="button"
+                  onClick={handleInstallPwa}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-xs hover:bg-slate-900"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Instalar guia
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Property Title */}
@@ -369,11 +373,11 @@ export function GuestGuidePage() {
         {/* Welcome Card */}
         <main className="space-y-3.5 px-4 pt-4">
           {property.welcomeMessage && (
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Boas-vindas
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 {property.welcomeMessage}
               </p>
             </div>
@@ -389,18 +393,18 @@ export function GuestGuidePage() {
             onToggle={() => toggleBlock('address')}
             accentColor={primaryColor}
           >
-            <p className="rounded-2xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800">
+            <p className="rounded-2xl bg-slate-50 p-3.5 text-sm font-medium text-slate-800 dark:bg-slate-800 dark:text-slate-100">
               {property.address.formatted}
             </p>
             <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <button
                 type="button"
                 onClick={() => copyText('address', property.address.formatted)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               >
                 {copiedField === 'address' ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-600" /> Copiado!
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Copiado!
                   </>
                 ) : (
                   <>
@@ -439,38 +443,38 @@ export function GuestGuidePage() {
             accentColor={primaryColor}
           >
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-slate-50 p-3.5">
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <div className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                   <Clock className="h-3.5 w-3.5" /> Check-in
                 </span>
-                <p className="mt-1 text-lg font-extrabold text-slate-900">
+                <p className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
                   {property.checkIn.time}
                 </p>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-3.5">
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <div className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                   <Clock className="h-3.5 w-3.5" /> Check-out
                 </span>
-                <p className="mt-1 text-lg font-extrabold text-slate-900">
+                <p className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
                   {property.checkOut.time}
                 </p>
               </div>
             </div>
 
             {property.checkIn.accessCode && (
-              <div className="mt-3.5 flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3">
+              <div className="mt-3.5 flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-800/70 dark:bg-amber-950/40">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
                     Código de Acesso ({property.checkIn.accessType === 'lockbox' ? 'Cofre' : 'Fechadura'})
                   </p>
-                  <p className="font-mono text-lg font-extrabold tracking-widest text-slate-900">
+                  <p className="font-mono text-lg font-extrabold tracking-widest text-slate-900 dark:text-white">
                     {property.checkIn.accessCode}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyText('accessCode', property.checkIn.accessCode || '')}
-                  className="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-2xs hover:bg-slate-50"
+                  className="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-2xs hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                 >
                   {copiedField === 'accessCode' ? 'Copiado!' : 'Copiar'}
                 </button>
@@ -478,7 +482,7 @@ export function GuestGuidePage() {
             )}
 
             {property.checkIn.instructions && (
-              <p className="mt-3.5 text-sm leading-relaxed text-slate-700">
+              <p className="mt-3.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 {property.checkIn.instructions}
               </p>
             )}
@@ -490,7 +494,7 @@ export function GuestGuidePage() {
                 </h3>
                 <ol className="mt-2 space-y-2">
                   {property.checkIn.steps.map((step, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
                       <span
                         className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
                         style={{ backgroundColor: primaryColor }}
@@ -505,12 +509,12 @@ export function GuestGuidePage() {
             )}
 
             {property.checkOut.checklist.length > 0 && (
-              <div className="mt-5 border-t border-slate-100 pt-4">
+              <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Checklist rápido de saída
                 </h3>
                 {property.checkOut.instructions && (
-                  <p className="mt-1 text-xs text-slate-500">{property.checkOut.instructions}</p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{property.checkOut.instructions}</p>
                 )}
                 <div className="mt-2.5 space-y-2">
                   {property.checkOut.checklist.map((item, idx) => {
@@ -522,15 +526,15 @@ export function GuestGuidePage() {
                         onClick={() => toggleChecklistItem(idx)}
                         className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition ${
                           checked
-                            ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900 line-through'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900 line-through dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                             checked
                               ? 'border-emerald-600 bg-emerald-600 text-white'
-                              : 'border-slate-300 bg-white'
+                              : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-900'
                           }`}
                         >
                           {checked && <Check className="h-3.5 w-3.5" />}
@@ -557,14 +561,14 @@ export function GuestGuidePage() {
             {property.wifi.ssid ? (
               <div className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-slate-50 p-3.5">
+                  <div className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Nome da Rede (SSID)
                     </p>
-                    <p className="mt-1 text-base font-bold text-slate-900">{property.wifi.ssid}</p>
+                    <p className="mt-1 text-base font-bold text-slate-900 dark:text-white">{property.wifi.ssid}</p>
                   </div>
 
-                  <div className="rounded-2xl bg-slate-50 p-3.5">
+                  <div className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800">
                     <div className="flex items-center justify-between">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                         Senha
@@ -572,7 +576,7 @@ export function GuestGuidePage() {
                       <button
                         type="button"
                         onClick={() => setShowWifiPassword((s) => !s)}
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                         title={showWifiPassword ? 'Ocultar senha' : 'Mostrar senha'}
                       >
                         {showWifiPassword ? (
@@ -582,7 +586,7 @@ export function GuestGuidePage() {
                         )}
                       </button>
                     </div>
-                    <p className="mt-1 font-mono text-base font-bold text-slate-900">
+                    <p className="mt-1 font-mono text-base font-bold text-slate-900 dark:text-white">
                       {property.wifi.encryption === 'nopass'
                         ? 'Sem senha'
                         : showWifiPassword
@@ -611,7 +615,7 @@ export function GuestGuidePage() {
                   </button>
                 )}
 
-                <div className="flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50/80 p-4">
+                <div className="flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/60">
                   <QrCodeBox
                     value={wifiPayload}
                     size={170}
@@ -620,11 +624,11 @@ export function GuestGuidePage() {
                 </div>
 
                 {property.wifi.notes && (
-                  <p className="text-xs text-slate-500">{property.wifi.notes}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{property.wifi.notes}</p>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Informações de Wi-Fi ainda não cadastradas pelo anfitrião.
               </p>
             )}
@@ -641,7 +645,7 @@ export function GuestGuidePage() {
             accentColor={primaryColor}
           >
             {property.recommendations.length === 0 ? (
-              <p className="text-sm text-slate-500">Nenhuma recomendação cadastrada ainda.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Nenhuma recomendação cadastrada ainda.</p>
             ) : (
               <div className="space-y-4">
                 {recommendationCategories.length > 1 && (
@@ -651,8 +655,8 @@ export function GuestGuidePage() {
                       onClick={() => setSelectedCategory('all')}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                         selectedCategory === 'all'
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          ? 'bg-slate-900 text-white dark:bg-teal-700'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                       }`}
                     >
                       Todos
@@ -664,8 +668,8 @@ export function GuestGuidePage() {
                         onClick={() => setSelectedCategory(cat)}
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${
                           selectedCategory === cat
-                            ? 'bg-slate-900 text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-slate-900 text-white dark:bg-teal-700'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                         }`}
                       >
                         <CategoryIcon category={cat} />
@@ -679,7 +683,7 @@ export function GuestGuidePage() {
                   {filteredRecommendations.map((rec) => (
                     <article
                       key={rec.id}
-                      className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/50"
+                      className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/50"
                     >
                       {rec.imageUrl && (
                         <img
@@ -692,20 +696,20 @@ export function GuestGuidePage() {
                       <div className="p-4">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 shadow-2xs">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 shadow-2xs dark:bg-slate-900 dark:text-slate-300">
                               <CategoryIcon category={rec.category} />
                               {RECOMMENDATION_CATEGORY_LABELS[rec.category]}
                             </span>
-                            <h3 className="mt-1.5 text-sm font-bold text-slate-900">{rec.name}</h3>
+                            <h3 className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">{rec.name}</h3>
                           </div>
                           {rec.distance && (
-                            <span className="shrink-0 rounded-lg bg-slate-200/70 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                            <span className="shrink-0 rounded-lg bg-slate-200/70 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
                               {rec.distance}
                             </span>
                           )}
                         </div>
                         {rec.description && (
-                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                             {rec.description}
                           </p>
                         )}
@@ -713,7 +717,7 @@ export function GuestGuidePage() {
                           href={rec.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-2xs ring-1 ring-slate-200 transition hover:bg-slate-50"
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-2xs ring-1 ring-slate-200 transition hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800"
                         >
                           <MapPin className="h-3.5 w-3.5" style={{ color: primaryColor }} />
                           Ver no Google Maps
@@ -738,7 +742,7 @@ export function GuestGuidePage() {
             accentColor={primaryColor}
           >
             {property.houseRules.length === 0 ? (
-              <p className="text-sm text-slate-500">Nenhuma regra específica cadastrada.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Nenhuma regra específica cadastrada.</p>
             ) : (
               <div className="space-y-2.5">
                 {property.houseRules.map((rule) => (
@@ -746,19 +750,19 @@ export function GuestGuidePage() {
                     key={rule.id}
                     className={`flex items-start gap-3 rounded-2xl border p-3.5 ${
                       rule.allowed
-                        ? 'border-emerald-200/80 bg-emerald-50/50'
-                        : 'border-rose-200/80 bg-rose-50/50'
+                        ? 'border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-800/70 dark:bg-emerald-950/30'
+                        : 'border-rose-200/80 bg-rose-50/50 dark:border-rose-800/70 dark:bg-rose-950/30'
                     }`}
                   >
                     {rule.allowed ? (
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
                     )}
                     <div>
-                      <p className="text-sm font-bold text-slate-900">{rule.title}</p>
+                      <p className="text-sm font-bold text-slate-900 dark:text-white">{rule.title}</p>
                       {rule.description && (
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                           {rule.description}
                         </p>
                       )}
@@ -771,10 +775,10 @@ export function GuestGuidePage() {
 
           {/* Footer credit */}
           <footer className="py-6 text-center text-xs text-slate-400">
-            {branding.footerText && <p className="mb-1 text-slate-500">{branding.footerText}</p>}
+            {branding.footerText && <p className="mb-1 text-slate-500 dark:text-slate-400">{branding.footerText}</p>}
             <p>
               Guia digital criado com{' '}
-              <Link to="/" className="font-semibold text-teal-700 hover:underline">
+              <Link to="/" className="font-semibold text-teal-700 hover:underline dark:text-teal-400">
                 StayGuide
               </Link>
             </p>

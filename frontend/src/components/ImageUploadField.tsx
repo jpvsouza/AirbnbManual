@@ -46,9 +46,9 @@ export function ImageUploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-slate-700">{label}</label>
+      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
           {value ? (
             <>
               <img src={value} alt={label} className="h-full w-full object-cover" />
@@ -81,7 +81,7 @@ export function ImageUploadField({
               type="button"
               disabled={uploading}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               {uploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -96,10 +96,10 @@ export function ImageUploadField({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder="Ou cole a URL da imagem (https://...)"
-            className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
-          {helperText && <p className="text-xs text-slate-500">{helperText}</p>}
-          {error && <p className="text-xs font-medium text-amber-700">{error}</p>}
+          {helperText && <p className="text-xs text-slate-500 dark:text-slate-400">{helperText}</p>}
+          {error && <p className="text-xs font-medium text-amber-700 dark:text-amber-400">{error}</p>}
         </div>
       </div>
     </div>
